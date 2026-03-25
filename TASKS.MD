@@ -3,18 +3,18 @@
 ## Phase 1: 環境構築と Discovery (mDNS) 実装
 
 ### 環境構築
-- [ ] Rust ツールチェインのセットアップ確認 (rustup, cargo, clippy, rustfmt)
-- [ ] `Cargo.toml` に必要な依存クレートを追加
-- [ ] プロジェクトのモジュール構成を設計・作成
-- [ ] CI/CD パイプラインの構築 (GitHub Actions)
-- [ ] 開発用 `.env` / 設定ファイルの準備
+- [x] Rust ツールチェインのセットアップ確認 (rustup, cargo, clippy, rustfmt)
+- [x] `Cargo.toml` に必要な依存クレートを追加
+- [x] プロジェクトのモジュール構成を設計・作成
+- [x] CI/CD パイプラインの構築 (GitHub Actions)
+- [x] 開発用 `.env` / 設定ファイルの準備
 
 ### mDNS サービス公開
-- [ ] mDNS の仕組みと AirPlay のサービスタイプを調査
-- [ ] `_raop._tcp` サービスの公開実装
-- [ ] AirPlay 互換の TXT レコード構成
-- [ ] mDNS サービス公開のユニットテスト作成
-- [ ] Apple デバイスからの検出確認 (統合テスト)
+- [x] mDNS の仕組みと AirPlay のサービスタイプを調査
+- [x] `_raop._tcp` サービスの公開実装
+- [x] AirPlay 互換の TXT レコード構成
+- [x] mDNS サービス公開のユニットテスト作成
+- [ ] Apple デバイスからの検出確認 (統合テスト) — `tests/raop_mdns.rs` の `#[ignore]` テストで手動実行可
 
 ## Phase 2: RTSP/RTP プロトコル制御の実装
 

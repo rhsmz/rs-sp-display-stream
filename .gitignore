@@ -24,3 +24,6 @@ target
 # Added by cargo
 
 /target
+
+# ローカル環境変数（.env.example をコピーして利用）
+.env

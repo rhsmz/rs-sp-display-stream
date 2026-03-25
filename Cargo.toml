@@ -21,6 +21,9 @@ thiserror = "2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
+# === 開発用設定 (.env) ===
+dotenvy = "0.15"
+
 # === バイトバッファ操作 (RTSP/RTP パース用, Phase 2) ===
 bytes = "1"
 
