@@ -1,0 +1,48 @@
+[package]
+name = "rs-sp-display-stream"
+version = "0.1.0"
+edition = "2024"
+description = "Rust製 AirPlay レシーバー — Apple デバイスからのオーディオストリーミングを受信・再生"
+license = "MIT"
+repository = "https://github.com/r-shimizu/rs-sp-display-stream"
+
+[dependencies]
+# === 非同期ランタイム ===
+tokio = { version = "1", features = ["full"] }
+
+# === mDNS サービスディスカバリ (Phase 1) ===
+mdns-sd = "0.11"
+
+# === エラーハンドリング ===
+anyhow = "1"
+thiserror = "2"
+
+# === ロギング ===
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# === バイトバッファ操作 (RTSP/RTP パース用, Phase 2) ===
+bytes = "1"
+
+# === オーディオデコード (Phase 3) ===
+# symphonia = { version = "0.5", features = ["aac", "alac", "mp3"] }
+
+# === オーディオ再生 (Phase 3) ===
+# cpal = "0.15"
+
+# === 暗号化 (Phase 2: AirPlay の AES 復号用) ===
+# aes = "0.8"
+# cbc = "0.1"
+
+# === シリアライズ / デシリアライズ ===
+# serde = { version = "1", features = ["derive"] }
+# serde_json = "1"
+
+[dev-dependencies]
+# === テスト用ユーティリティ ===
+# tokio-test = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
