@@ -46,6 +46,97 @@ pub fn bad_request(cseq: Option<&str>) -> Vec<u8> {
     build_response(400, "Bad Request", &headers, &[])
 }
 
+/// `ANNOUNCE` 成功（本文なし）。
+#[must_use]
+pub fn announce_ok(cseq: Option<&str>) -> Vec<u8> {
+    let mut s = String::from("RTSP/1.0 200 OK\r\n");
+    if let Some(c) = cseq {
+        s.push_str(&format!("CSeq: {c}\r\n"));
+    }
+    s.push_str(&format!("Server: {SERVER_PRODUCT}\r\n"));
+    s.push_str("\r\n");
+    s.into_bytes()
+}
+
+/// `SETUP` 成功（`Transport` と `Session` を返す）。
+#[must_use]
+pub fn setup_ok(cseq: Option<&str>, session_id: &str, transport_line: &str) -> Vec<u8> {
+    let mut s = String::from("RTSP/1.0 200 OK\r\n");
+    if let Some(c) = cseq {
+        s.push_str(&format!("CSeq: {c}\r\n"));
+    }
+    s.push_str(&format!("Server: {SERVER_PRODUCT}\r\n"));
+    s.push_str(&format!("Transport: {transport_line}\r\n"));
+    s.push_str(&format!("Session: {session_id};timeout=60\r\n"));
+    s.push_str("\r\n");
+    s.into_bytes()
+}
+
+/// `RECORD` / `PAUSE` / `FLUSH` 等の成功（セッション維持）。
+#[must_use]
+pub fn session_state_ok(cseq: Option<&str>, session_id: &str) -> Vec<u8> {
+    let mut s = String::from("RTSP/1.0 200 OK\r\n");
+    if let Some(c) = cseq {
+        s.push_str(&format!("CSeq: {c}\r\n"));
+    }
+    s.push_str(&format!("Server: {SERVER_PRODUCT}\r\n"));
+    s.push_str(&format!("Session: {session_id};timeout=60\r\n"));
+    s.push_str("\r\n");
+    s.into_bytes()
+}
+
+/// `TEARDOWN` 成功。
+#[must_use]
+pub fn teardown_ok(cseq: Option<&str>) -> Vec<u8> {
+    let mut s = String::from("RTSP/1.0 200 OK\r\n");
+    if let Some(c) = cseq {
+        s.push_str(&format!("CSeq: {c}\r\n"));
+    }
+    s.push_str(&format!("Server: {SERVER_PRODUCT}\r\n"));
+    s.push_str("\r\n");
+    s.into_bytes()
+}
+
+/// 454 Session Not Found
+#[must_use]
+pub fn session_not_found(cseq: Option<&str>) -> Vec<u8> {
+    let mut headers: Vec<(&str, &str)> = vec![("Server", SERVER_PRODUCT)];
+    if let Some(v) = cseq {
+        headers.push(("CSeq", v));
+    }
+    build_response(454, "Session Not Found", &headers, &[])
+}
+
+/// 455 Method Not Valid In This State
+#[must_use]
+pub fn method_not_valid_in_state(cseq: Option<&str>) -> Vec<u8> {
+    let mut headers: Vec<(&str, &str)> = vec![("Server", SERVER_PRODUCT)];
+    if let Some(v) = cseq {
+        headers.push(("CSeq", v));
+    }
+    build_response(455, "Method Not Valid In This State", &headers, &[])
+}
+
+/// 461 Unsupported Transport
+#[must_use]
+pub fn unsupported_transport(cseq: Option<&str>) -> Vec<u8> {
+    let mut headers: Vec<(&str, &str)> = vec![("Server", SERVER_PRODUCT)];
+    if let Some(v) = cseq {
+        headers.push(("CSeq", v));
+    }
+    build_response(461, "Unsupported Transport", &headers, &[])
+}
+
+/// 500 Internal Server Error
+#[must_use]
+pub fn server_error(cseq: Option<&str>) -> Vec<u8> {
+    let mut headers: Vec<(&str, &str)> = vec![("Server", SERVER_PRODUCT)];
+    if let Some(v) = cseq {
+        headers.push(("CSeq", v));
+    }
+    build_response(500, "Internal Server Error", &headers, &[])
+}
+
 /// 未実装メソッド用 501。
 #[must_use]
 pub fn not_implemented(cseq: Option<&str>, method: &str) -> Vec<u8> {

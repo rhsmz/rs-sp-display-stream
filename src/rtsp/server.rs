@@ -5,8 +5,8 @@ use std::net::SocketAddr;
 use tokio::net::{TcpListener, TcpStream};
 use tracing::{info, warn};
 
+use super::handler::ClientRtspState;
 use super::request::{read_rtsp_request, write_all_flush};
-use super::response;
 
 /// 既にバインド済みの [`TcpListener`] で接続を受け付ける（終了しない）。
 ///
@@ -33,18 +33,16 @@ pub async fn serve(port: u16) -> std::io::Result<()> {
 }
 
 async fn handle_client(mut stream: TcpStream, peer: SocketAddr) -> std::io::Result<()> {
+    let mut state = ClientRtspState::new();
     loop {
         match read_rtsp_request(&mut stream).await {
             Ok(Ok(req)) => {
-                let resp = match req.method.as_str() {
-                    "OPTIONS" => response::options_ok(req.cseq()),
-                    _ => response::not_implemented(req.cseq(), &req.method),
-                };
+                let resp = state.dispatch(req).await;
                 write_all_flush(&mut stream, &resp).await?;
             }
             Ok(Err(e)) => {
                 warn!(%peer, error = %e, "RTSP リクエストの構文が不正です");
-                let resp = response::bad_request(None);
+                let resp = super::response::bad_request(None);
                 let _ = write_all_flush(&mut stream, &resp).await;
                 break;
             }

@@ -24,15 +24,15 @@
 - [x] RTSP リクエストパーサーの実装
 - [x] RTSP レスポンスビルダーの実装
 - [x] OPTIONS メソッドの実装
-- [ ] ANNOUNCE メソッドの実装 (SDP パース含む)
-- [ ] SETUP メソッドの実装 (トランスポートネゴシエーション)
-- [ ] RECORD メソッドの実装
-- [ ] PAUSE メソッドの実装
-- [ ] TEARDOWN メソッドの実装
-- [ ] SET_PARAMETER メソッドの実装 (ボリューム制御等)
-- [ ] GET_PARAMETER メソッドの実装
-- [ ] RTSP セッション管理 (セッションID、タイムアウト)
-- [x] RTSP サーバーのユニットテスト作成 — `request`/`response` ユニット、`tests/rtsp_options.rs`
+- [x] ANNOUNCE メソッドの実装 (SDP パース含む) — `rtsp::sdp`
+- [x] SETUP メソッドの実装 (トランスポートネゴシエーション) — UDP `client_port` / `server_port`
+- [x] RECORD メソッドの実装
+- [x] PAUSE メソッドの実装 — 200 + Session（処理は Phase 2 後続で拡張）
+- [x] TEARDOWN メソッドの実装
+- [x] SET_PARAMETER メソッドの実装 (ボリューム制御等) — 200 スタブ（内容は未解釈）
+- [x] GET_PARAMETER メソッドの実装 — 200 スタブ
+- [x] RTSP セッション管理 (セッションID、タイムアウト) — 接続単位 Phase + 連番 ID、`timeout` ヘッダのみ表記（実タイムアウトは未実装）
+- [x] RTSP サーバーのユニットテスト作成 — `request`/`response`/`sdp`/`transport` ユニット、`tests/rtsp_options.rs`、`tests/rtsp_flow.rs`
 
 ### RTP 受信
 - [ ] RTP パケットフォーマットの調査

@@ -24,6 +24,20 @@ impl RtspRequest {
     pub fn cseq(&self) -> Option<&str> {
         self.headers.get("cseq").map(String::as_str)
     }
+
+    /// `Session` ヘッダの ID 部分（`;timeout=...` の前まで）。
+    #[must_use]
+    pub fn session_id(&self) -> Option<&str> {
+        self.headers
+            .get("session")
+            .and_then(|v| v.split(';').next().map(str::trim))
+    }
+
+    /// `Transport` ヘッダ全文。
+    #[must_use]
+    pub fn transport(&self) -> Option<&str> {
+        self.headers.get("transport").map(String::as_str)
+    }
 }
 
 /// 先頭行・ヘッダの合計サイズ上限（バイト）。超過時は拒否する。
