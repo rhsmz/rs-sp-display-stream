@@ -19,11 +19,11 @@
 ## Phase 2: RTSP/RTP プロトコル制御の実装
 
 ### RTSP サーバー
-- [ ] RTSP プロトコルの仕様調査 (RFC 2326 + AirPlay 拡張)
-- [ ] TCP リスナーの実装 (tokio ベース)
-- [ ] RTSP リクエストパーサーの実装
-- [ ] RTSP レスポンスビルダーの実装
-- [ ] OPTIONS メソッドの実装
+- [x] RTSP プロトコルの仕様調査 (RFC 2326 + AirPlay 拡張) — `src/rtsp/mod.rs` に参照リンク
+- [x] TCP リスナーの実装 (tokio ベース)
+- [x] RTSP リクエストパーサーの実装
+- [x] RTSP レスポンスビルダーの実装
+- [x] OPTIONS メソッドの実装
 - [ ] ANNOUNCE メソッドの実装 (SDP パース含む)
 - [ ] SETUP メソッドの実装 (トランスポートネゴシエーション)
 - [ ] RECORD メソッドの実装
@@ -32,7 +32,7 @@
 - [ ] SET_PARAMETER メソッドの実装 (ボリューム制御等)
 - [ ] GET_PARAMETER メソッドの実装
 - [ ] RTSP セッション管理 (セッションID、タイムアウト)
-- [ ] RTSP サーバーのユニットテスト作成
+- [x] RTSP サーバーのユニットテスト作成 — `request`/`response` ユニット、`tests/rtsp_options.rs`
 
 ### RTP 受信
 - [ ] RTP パケットフォーマットの調査

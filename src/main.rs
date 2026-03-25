@@ -1,5 +1,8 @@
+use std::net::SocketAddr;
+
 use anyhow::Result;
-use rs_sp_display_stream::discovery;
+use rs_sp_display_stream::{discovery, rtsp};
+use tokio::net::TcpListener;
 use tracing::info;
 
 #[tokio::main]
@@ -23,17 +26,28 @@ async fn main() -> Result<()> {
     let device_name =
         std::env::var("RS_SP_DEVICE_NAME").unwrap_or_else(|_| "rs-sp-display-stream".to_string());
 
-    let registration =
-        discovery::register_airplay_service(&device_name, discovery::DEFAULT_RTSP_PORT).await?;
+    let rtsp_port = discovery::DEFAULT_RTSP_PORT;
+    let rtsp_addr = SocketAddr::from(([0, 0, 0, 0], rtsp_port));
+    let rtsp_listener = TcpListener::bind(rtsp_addr).await?;
+    let rtsp_bound = rtsp_listener.local_addr()?;
+    info!(addr = %rtsp_bound, "RTSP ソケットのバインドが完了しました");
+
+    let rtsp_task = tokio::spawn(async move {
+        if let Err(e) = rtsp::run(rtsp_listener).await {
+            tracing::error!(error = %e, "RTSP リスナーが異常終了しました");
+        }
+    });
+
+    let registration = discovery::register_airplay_service(&device_name, rtsp_port).await?;
     info!(
         fullname = %registration.fullname(),
-        "Ctrl+C で終了するまで mDNS 公開を維持します"
+        "Ctrl+C で終了するまで mDNS と RTSP を維持します"
     );
 
-    // Phase 2: RTSP サーバー起動
     // Phase 3: オーディオパイプライン構築
 
     tokio::signal::ctrl_c().await?;
     info!("終了します");
+    rtsp_task.abort();
     Ok(())
 }
